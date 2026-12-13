@@ -25,17 +25,20 @@
   padding: 32px 10px 22px;
   margin-inline: -10px;
   overflow-x: auto;
+  /* The tilted cards extend past the rail during entrance. Only scroll it sideways. */
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 10px;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  overscroll-behavior-inline: contain;
+  overscroll-behavior: contain auto;
 }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery .project-card {
   flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
-  scroll-snap-align: start;
+  scroll-snap-align: none start;
   min-width: 0;
+  touch-action: auto;
 }
 .slider-controls {
   display: flex;
