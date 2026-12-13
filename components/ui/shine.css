@@ -1,0 +1,94 @@
+/* Keep the shine behind button labels and above the artwork on transparent logos. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.button, .text-link, .entry-logo, .filters button, .menu-button, .dialog-bar button, .footer-credits a) {
+    position: relative;
+    isolation: isolate;
+    --gleam: #ffdf54a6;
+    --glint-delay: 0s;
+  }
+  :where(.primary, .yellow, .entry-logo, .menu-button, .filters [aria-pressed="true"]) {
+    --gleam: #ffffffa8;
+  }
+
+  :where(.button, .text-link, .entry-logo, .filters button, .menu-button, .dialog-bar button, .footer-credits a)::before,
+  :where(.button, .text-link, .entry-logo, .filters button, .menu-button, .dialog-bar button, .footer-credits a)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    animation-duration: 6.4s;
+    animation-delay: var(--glint-delay);
+    animation-iteration-count: var(--glint-count, 1);
+  }
+  :where(.button, .text-link, .entry-logo, .filters button, .menu-button, .dialog-bar button, .footer-credits a)::before {
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(114deg, transparent 40%, var(--gleam) 47%, transparent 49% 50%, var(--gleam) 51%, transparent 54%) 100% 0 / 290% 100% no-repeat;
+    opacity: 0;
+    animation-name: var(--sweep, none);
+  }
+  :where(.button, .text-link, .entry-logo, .filters button, .menu-button, .dialog-bar button, .footer-credits a)::after {
+    top: -16px;
+    right: -9px;
+    z-index: 2;
+    width: 29px;
+    height: 28px;
+    background: url('/icons/glint.svg') center / contain no-repeat;
+    opacity: 0;
+    animation-name: var(--twinkle, none);
+  }
+  .entry-logo::before { z-index: 1; }
+  .entry-logo::after { right: -5px; top: -10px; }
+  .text-link::before, .footer-credits a::before { inset-block: 6px; border-radius: 20%; }
+  .text-link::after, .footer-credits a::after { top: -9px; }
+  .slider-controls .button::after, .filters button::after, .menu-button::after { width: 22px; }
+
+  .actions[data-detail="visible"] .button,
+  .project-dialog[open] .button,
+  .contact-link,
+  .text-link[data-detail="visible"],
+  .entry-heading[data-detail="visible"] .entry-logo,
+  .filters[data-detail="visible"] [aria-pressed="true"],
+  .slider-controls[data-detail="visible"] .button,
+  :is(.button, .text-link, .filters button, .menu-button, .dialog-bar button, .footer-credits a):is(:hover, :focus-visible, :active) {
+    --sweep: gloss-pass;
+    --twinkle: glint-pop;
+  }
+  .actions .button, .contact-link, .footer-links .text-link { --glint-count: infinite; }
+  .intro .actions .button { --glint-delay: 1.1s; }
+  .actions .button { --glint-delay: .32s; }
+  .actions .button + .button { --glint-delay: 1.2s; }
+  .intro .actions .button + .button { --glint-delay: 2s; }
+  .slider-controls .yellow { --glint-delay: .47s; }
+  .entry-logo { --glint-delay: calc(var(--detail-delay, 0s) + .32s); }
+  .entry-heading[data-detail="visible"] .entry-logo img {
+    animation: logo-tilt .72s ease-out var(--glint-delay);
+  }
+  .actions[data-detail="visible"] .button svg, .project-dialog[open] .button svg,
+  .contact-link svg, .text-link[data-detail="visible"] svg {
+    animation: icon-nudge 6.4s ease-in-out var(--glint-delay) var(--glint-count, 1);
+  }
+  a[download] svg { --nudge-x: 0px; --nudge-y: 4px; }
+}
+
+/* One quick sweep followed by a quiet interval on the main calls to action. */
+@keyframes gloss-pass {
+  0% { background-position: 100% 0; opacity: 0; }
+  3%, 11% { opacity: 1; }
+  15%, 100% { background-position: 0 0; opacity: 0; }
+}
+@keyframes glint-pop {
+  0%, 7% { opacity: 0; transform: rotate(-26deg) scale(.2); }
+  11% { opacity: 1; transform: rotate(8deg) scale(1.12); }
+  14% { opacity: 1; transform: rotate(-5deg) scale(.92); }
+  19%, 100% { opacity: 0; transform: translateY(-4px) rotate(16deg) scale(.22); }
+}
+@keyframes icon-nudge {
+  0%, 5%, 16%, 100% { translate: 0; }
+  10% { translate: var(--nudge-x, 4px) var(--nudge-y, -2px); }
+}
+@keyframes logo-tilt {
+  0%, 100% { transform: none; }
+  34% { transform: translateY(-3px) rotate(-4deg) scale(1.06); }
+  66% { transform: rotate(2deg); }
+}

@@ -27,7 +27,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: translate3d(0, calc(var(--sink) * var(--speed) * var(--depth)), 0);
-  opacity: clamp(0, calc((1 - var(--sink)) * 1.16), 1);
 }
 .scroll-clouds path { vector-effect: non-scaling-stroke; }
 .scroll-clouds .dream { right: 52%; }

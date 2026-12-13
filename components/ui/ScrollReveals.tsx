@@ -2,6 +2,14 @@
 
 import { useEffect } from 'react';
 import './reveals.css';
+import './shine.css';
+
+// Long timeline entries can span several mobile screens. Reveal their contents
+// where they are read, independently of the card's entrance.
+const details = [
+  '.entry-heading', '.entry .when', '.sheet h4', '.sheet p', '.sheet .highlights li',
+  '.entry .tags', '#organizations article > *', '.actions', '.text-link', '.filters', '.slider-controls',
+].join(', ');
 
 export function observeCards(elements: NodeListOf<HTMLElement>) {
   if (!('IntersectionObserver' in window)) return;
@@ -28,20 +36,22 @@ export function observeCards(elements: NodeListOf<HTMLElement>) {
     }
 
     const top = header?.getBoundingClientRect().bottom ?? 0;
-    const bottom = window.innerHeight;
-    const cloudTop = clouds?.getBoundingClientRect().top ?? bottom;
+    const bottom = Math.min(window.innerHeight, clouds?.getBoundingClientRect().top ?? window.innerHeight);
     const visible = Array.from(pending).filter(element => {
       const box = element.getBoundingClientRect();
-      const edge = element.classList.contains('written') ? Math.min(bottom, cloudTop) : bottom;
-      return box.bottom > top && box.top < edge - Math.min(20, box.height / 2);
+      return box.bottom > top && box.top < bottom - Math.min(20, box.height / 2);
     });
 
     let order = 0;
+    let detailOrder = 0;
     for (const element of visible) {
       pending.delete(element);
       // The title can be far below the start of its card, especially on phones.
       if (element.classList.contains('written')) {
         element.dataset.pen = 'writing';
+      } else if (element.matches(details)) {
+        element.style.setProperty('--detail-delay', Math.min(detailOrder++, 4) * 70 + 'ms');
+        element.dataset.detail = 'visible';
       } else {
         element.removeAttribute('data-ready');
         element.style.setProperty('--delay', Math.min(order++, 2) * 65 + 'ms');
@@ -70,6 +80,8 @@ export function observeCards(elements: NodeListOf<HTMLElement>) {
         pending.delete(element);
         if (element.classList.contains('written')) {
           element.dataset.pen = 'ready';
+        } else if (element.matches(details)) {
+          element.dataset.detail = 'ready';
         } else {
           element.removeAttribute('data-entered');
           element.setAttribute('data-ready', '');
@@ -88,7 +100,9 @@ export function observeCards(elements: NodeListOf<HTMLElement>) {
       element.removeAttribute('data-entered');
       element.removeAttribute('data-ready');
       element.removeAttribute('data-pen');
+      element.removeAttribute('data-detail');
       element.style.removeProperty('--delay');
+      element.style.removeProperty('--detail-delay');
     });
   }
 
@@ -111,7 +125,7 @@ export function observeCards(elements: NodeListOf<HTMLElement>) {
 
 export default function ScrollReveals() {
   useEffect(() => observeCards(document.querySelectorAll<HTMLElement>(
-    '.written, .polaroid, .bio, .page-title, .entry, .tool-group, .languages, #publication-title, #publication .sheet, #organizations-title, #organizations article, .postcard',
+    '.written, .polaroid, .bio, .page-title, .entry, .tool-group, .languages, #publication-title, #publication .sheet, #organizations-title, #organizations article, .postcard, ' + details,
   )), []);
   return null;
 }
