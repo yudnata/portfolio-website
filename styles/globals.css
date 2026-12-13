@@ -108,7 +108,7 @@ main { flex: 1; animation: appear .38s ease-out; }
   top: 0;
   z-index: 10;
   background: var(--paper);
-  border-bottom: var(--line);
+  border-bottom: 1px solid #ccd4e2;
 }
 .header-row, .site-footer, .signature, #site-nav, .nav-link {
   display: flex;

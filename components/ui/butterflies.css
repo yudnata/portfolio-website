@@ -1,0 +1,106 @@
+.butterflies {
+  position: fixed;
+  inset: calc(var(--header-height) + 1px) 0 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.butterflies[data-visible] { opacity: 1; }
+.paper-butterfly {
+  --paper-light: #ffdae4;
+  --paper-color: #ff92b7;
+  --paper-fold: #e54579;
+  --size: clamp(34px, var(--gutter) * .7, 94px);
+  --drift: clamp(1px, (var(--gutter) - var(--size)) * .3, 96px);
+  --origin: max(var(--size) / 2 + 4px, var(--gutter) / 2, var(--gutter) - 170px);
+  --bank: calc(var(--turn, 0) * 22deg);
+  position: absolute;
+  top: 0;
+  left: var(--origin);
+  width: var(--size);
+  height: 100%;
+  transform: translate3d(calc(-50% + var(--drift) * var(--sway, 0)), var(--rise, 110%), 0);
+}
+.paper-butterfly + .paper-butterfly {
+  --paper-light: #d8e8ff;
+  --paper-color: #93baff;
+  --paper-fold: #456aec;
+  --size: clamp(34px, var(--gutter) * .56, 63px);
+  left: auto;
+  right: var(--origin);
+  transform: translate3d(calc(50% + var(--drift) * var(--sway, 0)), var(--rise, 110%), 0);
+}
+.butterfly-trail {
+  position: absolute;
+  top: calc(var(--size) * .42);
+  width: 100%;
+  transform-origin: center calc(var(--size) * -.42);
+  transform: rotate(var(--bank));
+  opacity: 0;
+  transition: opacity .35s;
+}
+.butterflies[data-flying] .butterfly-trail { opacity: 1; }
+.butterfly-body {
+  position: relative;
+  aspect-ratio: 120 / 104;
+  transform: translateY(calc(-50% - 4% * var(--flap, 0))) rotate(var(--bank));
+  perspective: 210px;
+  filter: drop-shadow(1px 3px 0 #19244b20);
+}
+.paper-wing, .butterfly-spine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.paper-wing {
+  width: 50%;
+  left: 50%;
+  transform-origin: left center;
+  transform: rotateY(calc(-5deg - 58deg * var(--flap, 0))) rotate(calc(-2deg + 6deg * var(--flap, 0)));
+}
+.paper-wing:first-child { scale: -1 1; }
+@media (max-width: 1199px) {
+  .paper-butterfly { --bank: calc(var(--turn, 0) * 13deg); }
+  .butterfly-trail { display: none; }
+}
+@media (max-width: 900px) {
+  /* Keep the flight inside the work timeline, away from the adjacent sections. */
+  #work { clip-path: inset(-16px -50vw); }
+  .paper-butterfly {
+    --size: clamp(46px, 14vw, 58px);
+    --origin: calc(var(--size) / 2 + 5px);
+    --drift: 2px;
+    --bank: calc(var(--turn, 0) * 11deg);
+  }
+  .butterfly-trail { display: block; width: 64%; left: 18%; }
+  .paper-butterfly + .paper-butterfly { display: none; }
+}
+@media (max-width: 600px) {
+  #work .entry { padding-left: clamp(20px, 7vw, 31px); }
+  #work::before {
+    display: block;
+    left: 8px;
+    top: 14px;
+    bottom: 6px;
+    border-color: #a7b4ca;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .butterflies { display: none; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .butterflies {
+    display: block;
+    position: absolute;
+    inset: 76px auto auto -20px;
+    width: 80px;
+    height: 72px;
+    opacity: 1;
+  }
+  .paper-butterfly { transform: translate(-50%, 50%); }
+  .butterfly-body { transform: translateY(-50%) rotate(10deg); }
+  .paper-wing { transform: none; }
+}

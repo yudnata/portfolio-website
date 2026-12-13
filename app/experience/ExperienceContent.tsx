@@ -1,4 +1,5 @@
 import { BriefcaseBusiness } from 'lucide-react';
+import PaperButterflies from '@/components/ui/PaperButterflies';
 import TechnologyList from '@/components/ui/TechnologyList';
 import { WrittenTitle } from '@/components/ui/Doodles';
 import { Highlights, TimelineEntry } from '@/components/ui/Timeline';
@@ -14,6 +15,7 @@ export default function ExperienceContent() {
       </header>
       <section id="work" className="timeline" aria-labelledby="work-title">
         <h3 id="work-title" className="sr-only">Work Experience</h3>
+        <PaperButterflies />
         {workExperience.map((job) => (
           <TimelineEntry key={job.id} name={job.company} logo={job.logo} website={job.website}
             period={job.period} location={`${job.location}, Indonesia`} current={job.current}>
