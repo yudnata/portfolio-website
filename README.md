@@ -1,80 +1,39 @@
-# Yudnata Portfolio
+# ![Yudhi Adinata, full-stack and mobile developer](docs/portfolio.png)
 
-A personal portfolio website featuring a retro pixel-art aesthetic, built with modern web technologies. This project showcases my work, skills, and background as a Fullstack Developer.
+[yudnata.tech](https://yudnata.tech/) · [CV (PDF)](public/assets/resume.pdf) · [LinkedIn](https://linkedin.com/in/yudnata)
 
-## Tech Stack
+I live in Denpasar, Bali, and study Information Technology at Udayana University. I work part-time at Viskal and build web and mobile apps for PLEY as a freelancer.
 
-- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Icons**: Custom Pixel Art Assets & React Icons
-- **Fonts**: Google Fonts (Press Start 2P, VT323, Silkscreen) loaded via `next/font`
-- **Deployment**: Vercel
+## Selected projects
 
-## Features
+- [Smart Campus Assistant](https://github.com/yudnata/smart-campus-assistant) lets students ask questions by voice and check the answers against university documents. I co-authored [a paper on how the app finds relevant passages](https://doi.org/10.1109/ICoDSA71861.2026.11754760).
+- [GIS Budaya Bali](https://github.com/yudnata/geographical-system-project) maps cultural heritage sites across Bali. Contributors can suggest places and submit documentation for review.
+- [Notvas](https://github.com/yudnata/notvas) is a Windows app I’m building in Rust. It keeps sketches, notes and checklists together on your computer.
 
-- **Pixel Art Theme**: Consistent retro design system with custom interactive elements.
-- **Responsive Design**: Fully optimized for desktop and mobile devices.
-- **Interactive UI**:
-  - Typewriter effect intro dialogs.
-  - Project cards with modal details.
-  - Custom pixel-styled navigation and buttons.
-- **SEO Optimized**:
-  - Fully configured Metadata API.
-  - Semantic HTML structure (`<figure>`, `<section>`, etc).
-  - Dynamic `sitemap.xml` and `robots.txt`.
-  - JSON-LD Structured Data for rich search results.
-  - Open Graph tags for social media sharing.
-- **Performance**:
-  - Optimized images with `next/image`.
-  - Google Fonts optimization (zero layout shift).
-  - Security headers configuration via `vercel.json`.
+## About the site
 
-## Getting Started
+I built the portfolio as one scrolling page with Next.js 16, React 19 and TypeScript. You can filter the [project gallery](components/ui/ProjectGallery.tsx) by category, then swipe through the projects or use the arrow keys.
 
-1.  **Clone the repository**
+Two CSS gradients draw the grid. An [SVG mask](app/HomeContent.tsx) traces my name one letter at a time, and the [paper plane](components/ui/Flight.tsx) follows the scroll position. Both animations respect the reduced motion setting on your device.
 
-    ```bash
-    git clone https://github.com/yudnata/portfolio.git
-    cd portfolio
-    ```
+## Run locally
 
-2.  **Install dependencies**
+Use Node.js 20.9 or later and npm.
 
-    ```bash
-    npm install
-    # or
-    yarn install
-    # or
-    pnpm install
-    ```
+```sh
+npm install
+npm run dev
+```
 
-3.  **Run the development server**
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` to check the code. To preview the production build, run `npm run build` followed by `npm start`.
 
-    ```bash
-    npm run dev
-    ```
+## Updating the portfolio
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Project Structure
-
-- `app/`: Application routes and page logic (App Router).
-- `components/`: Reusable UI components (Layout, SEO, Pixel UI).
-- `data/`: Static content data (Projects, Experience, Skills).
-- `public/`: Static assets (Images, Icons).
-- `styles/`: Global styles and Tailwind configuration.
-- `types/`: TypeScript type definitions.
-
-## Deployment
-
-This project is optimized for deployment on [Vercel](https://vercel.com).
-
-1.Push your code to a Git repository (GitHub/GitLab).
-2.Import the project into Vercel.
-3.Vercel will automatically detect Next.js and configure the build settings.
-4.Your site will be live within minutes.
-
-## License
-
-[MIT](LICENSE)
+| Content | Where to edit |
+| --- | --- |
+| Page sections and navigation | [app/page.tsx](app/page.tsx) and [data/navigation.ts](data/navigation.ts) |
+| Projects, education and social links | [data/index.ts](data/index.ts) |
+| Profile, technical skills, work, research and organizations | [data/resume.ts](data/resume.ts) |
+| Spoken languages and flags | [app/skills/SkillsContent.tsx](app/skills/SkillsContent.tsx) |
+| Fonts, colors and grid | [app/layout.tsx](app/layout.tsx) and [styles/globals.css](styles/globals.css) |
+| CV, portraits and project screenshots | [public/assets](public/assets/) |
