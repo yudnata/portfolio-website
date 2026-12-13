@@ -21,6 +21,7 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
   background-color: var(--paper);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -102,13 +103,40 @@ main { flex: 1; animation: appear .38s ease-out; }
 }
 .rays { position: absolute; left: 99%; top: -.18em; width: .6em; color: var(--blue); }
 
+/* Fade the grid behind the content, keeping the text and illustrations crisp. */
+body::before, .site-footer::before {
+  content: "";
+  inset-inline: 0;
+  z-index: -1;
+  height: clamp(180px, 34svh, 360px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), #fffffff0 16%, #ffffffad 42%, #ffffff38 76%, transparent);
+}
+body::before {
+  position: fixed;
+  top: var(--header-height);
+}
+.site-footer { position: relative; background: var(--paper); }
+.site-footer::before {
+  position: absolute;
+  bottom: 100%;
+  transform: scaleY(-1);
+}
+
 /* Navigation */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--paper);
-  border-bottom: 1px solid #ccd4e2;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(var(--paper), transparent);
 }
 .header-row, .signature, #site-nav, .nav-link {
   display: flex;
@@ -181,6 +209,7 @@ main { flex: 1; animation: appear .38s ease-out; }
   #site-nav {
     display: none;
     position: absolute;
+    z-index: 1;
     top: calc(100% + 10px);
     right: 5%;
     width: min(90%, 340px);

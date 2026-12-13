@@ -3,6 +3,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  mask-image: linear-gradient(to right, transparent, black 35% 65%, transparent);
 }
 .footer-rule::before, .footer-rule::after {
   content: "";
