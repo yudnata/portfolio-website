@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { Sparkle } from './Doodles';
+import { followScroll } from './followScroll';
 import './flight.css';
 
 export default function Flight() {
@@ -16,21 +17,20 @@ export default function Flight() {
     const route = path.current!;
     const reveal = mask.current!;
     const aircraft = plane.current!;
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let length = 0;
     let scale = 1;
-    let frame = 0;
 
-    function draw() {
-      frame = 0;
+    function measure() {
       const bounds = svg.getBoundingClientRect();
-      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
       const center = bounds.top + bounds.height / 2;
       // If the route is already visible at page load, it still starts at the left.
       const start = Math.min(center + window.scrollY, window.innerHeight - bounds.height / 4);
       const finish = Math.min(150, window.innerHeight * .22);
-      const progress = reduceMotion.matches ? 0 :
-        Math.max(0, Math.min(1, (start - center) / Math.max(1, start - finish)));
+      return (start - center) / Math.max(1, start - finish);
+    }
+
+    function draw(progress: number) {
+      if (!length) return;
       const tailRoom = 65 * scale;
       const distance = tailRoom + (length - tailRoom) * progress;
       const point = route.getPointAtLength(distance);
@@ -58,26 +58,9 @@ export default function Flight() {
       reveal.setAttribute('d', d);
       length = route.getTotalLength();
       reveal.style.strokeDasharray = String(length);
-      draw();
     }
 
-    function schedule() {
-      if (!frame && length) frame = requestAnimationFrame(draw);
-    }
-
-    const observer = new ResizeObserver(layout);
-    observer.observe(svg);
-    layout();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    reduceMotion.addEventListener('change', schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      reduceMotion.removeEventListener('change', schedule);
-    };
+    return followScroll(svg, measure, draw, layout);
   }, []);
 
   return (

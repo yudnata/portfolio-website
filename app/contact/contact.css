@@ -1,6 +1,5 @@
-.contact { position: relative; }
+.contact { display: grid; align-items: center; max-width: 1080px; }
 .postcard {
-  max-width: 1080px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 12px solid transparent;

@@ -1,0 +1,58 @@
+.closing-sections { position: relative; }
+.cloud-track {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The track spans Education and Contact. Only the bottom of the viewport is covered. */
+.scroll-clouds {
+  --depth: min(31svh, 56vw, 330px);
+  --sink: 1;
+  position: sticky;
+  top: calc(100dvh - var(--depth));
+  height: var(--depth);
+  overflow: clip;
+}
+
+.scroll-clouds svg {
+  --speed: 1;
+  position: absolute;
+  width: min(54%, 800px);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translate3d(0, calc(var(--sink) * var(--speed) * var(--depth)), 0);
+  opacity: clamp(0, calc((1 - var(--sink)) * 1.16), 1);
+}
+.scroll-clouds path { vector-effect: non-scaling-stroke; }
+.scroll-clouds .dream { right: 52%; }
+.scroll-clouds .breeze { left: 53%; top: 6%; --speed: .95; }
+.scroll-clouds .puff { width: min(44%, 660px); top: 64%; --speed: .64; }
+.scroll-clouds .puff.left { right: 69%; }
+.scroll-clouds .puff.right { left: 72%; top: 70%; }
+.scroll-clouds .middle {
+  width: min(48%, 800px);
+  top: 26%;
+  left: max(26%, 50% - 400px);
+  --speed: 1.28;
+}
+
+@media (max-width: 760px) {
+  .scroll-clouds svg { width: 94%; stroke-width: 2.1px; }
+  .scroll-clouds .dream { right: 30%; }
+  .scroll-clouds .breeze { left: 29%; top: 10%; }
+  .scroll-clouds .puff { width: 76%; top: 57%; }
+  .scroll-clouds .puff.left { right: 59%; }
+  .scroll-clouds .puff.right { left: 55%; top: 68%; }
+  .scroll-clouds .middle { width: 86%; left: 7%; top: 35%; }
+}
+
+.closing-sections:has(:focus-visible) .cloud-track { visibility: hidden; }
+@media (prefers-reduced-motion: reduce), print {
+  .cloud-track { display: none; }
+}

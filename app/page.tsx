@@ -6,6 +6,7 @@ import SkillsContent from './skills/SkillsContent';
 import EducationContent from './education/EducationContent';
 import ContactContent from './contact/ContactContent';
 import ScrollReveals from '@/components/ui/ScrollReveals';
+import ScrollClouds from '@/components/ui/ScrollClouds';
 import Flight from '@/components/ui/Flight';
 import { Sparkle } from '@/components/ui/Doodles';
 import { projects } from '@/data';
@@ -104,8 +105,11 @@ export default function HomePage() {
       <Divider />
       <SkillsContent />
       <Divider />
-      <EducationContent />
-      <ContactContent />
+      <div className="closing-sections">
+        <EducationContent />
+        <ContactContent />
+        <ScrollClouds />
+      </div>
     </main>
   );
 }

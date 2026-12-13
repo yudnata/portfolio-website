@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { followScroll } from './followScroll';
 import './clouds.css';
 
 function CloudPuff({ side }: { side: 'left' | 'middle' | 'right' }) {
@@ -14,62 +15,40 @@ function CloudPuff({ side }: { side: 'left' | 'middle' | 'right' }) {
   );
 }
 
-export default function ContactClouds() {
-  const clouds = useRef<HTMLDivElement>(null);
+export default function ScrollClouds() {
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const layer = clouds.current!;
-    const section = layer.parentElement!;
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let nearby = false;
+    const area = track.current!;
+    const layer = area.firstElementChild as HTMLElement;
+    const contact = area.parentElement!.querySelector<HTMLElement>('#contact')!;
 
-    function draw() {
-      frame = 0;
-      const { top, height } = section.getBoundingClientRect();
-      const viewport = window.innerHeight;
-      // Leave the whole postcard uncovered even when scrolling stops at the footer.
-      const finish = Math.min(height * .85, viewport * .64, viewport - 128);
-      const start = Math.min(finish * .27, 135);
-      const t = Math.max(0, Math.min(1, (viewport - top - start) / Math.max(1, finish - start)));
-      layer.hidden = t >= 1;
-      layer.style.setProperty('--part', String(t * t * (3 - 2 * t)));
+    function measure() {
+      const start = window.innerHeight - layer.offsetHeight;
+      const top = area.getBoundingClientRect().top;
+      const card = contact.getBoundingClientRect();
+      // Begin as Education reaches the clouds, and clear the postcard before its anchor.
+      const finish = window.innerHeight - Math.min(card.height * .72, window.innerHeight * .6);
+      return (start - top) / Math.max(1, card.top - top + start - finish);
     }
 
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(draw);
-    }
-
-    function sync() {
-      if (nearby && !reduceMotion.matches) {
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
-        draw();
-      } else {
-        window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', schedule);
-        cancelAnimationFrame(frame);
-        frame = 0;
-        layer.hidden = true;
-      }
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      nearby = entry.isIntersecting;
-      sync();
-    }, { rootMargin: '160px 0px' });
-    observer.observe(section);
-    reduceMotion.addEventListener('change', sync);
-    return () => {
-      observer.disconnect();
-      reduceMotion.removeEventListener('change', sync);
-      nearby = false;
-      sync();
-    };
+    return followScroll(area, measure, progress => {
+      layer.style.setProperty('--sink', String(progress * (.28 + .72 * progress)));
+    });
   }, []);
 
   return (
-    <div className="contact-clouds" aria-hidden hidden ref={clouds}>
+    <div className="cloud-track" aria-hidden ref={track}>
+      <div className="scroll-clouds">
+        <CloudIllustration />
+      </div>
+    </div>
+  );
+}
+
+function CloudIllustration() {
+  return (
+    <>
       <CloudPuff side="middle" />
       <svg className="breeze right" viewBox="0 0 640 375">
         <path fill="white" d="M106 155C98 80 171 41 236 78C269-20 426-6 443 98C502 55 579 98 574 165C657 175 656 295 576 314C488 335 229 326 131 323C-44 328-7 155 106 155Z" />
@@ -97,6 +76,6 @@ export default function ContactClouds() {
       </svg>
       <CloudPuff side="left" />
       <CloudPuff side="right" />
-    </div>
+    </>
   );
 }

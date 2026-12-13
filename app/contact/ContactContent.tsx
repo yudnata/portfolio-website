@@ -3,13 +3,12 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { profile } from '@/data/resume';
 import { WrittenTitle } from '@/components/ui/Doodles';
 import SocialLinks from '@/components/ui/SocialLinks';
-import ContactClouds from './ContactClouds';
 import './contact.css';
 
 export default function ContactContent() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="page contact">
-      <div className="container postcard">
+    <section id="contact" aria-labelledby="contact-heading" className="container page contact">
+      <div className="postcard">
         <div className="message">
           <h2 id="contact-heading"><WrittenTitle prefix="Get in">touch</WrittenTitle></h2>
           <p>Feel free to reach out for collaborations or just a friendly hello!</p>
@@ -39,7 +38,6 @@ export default function ContactContent() {
           <div><MapPin aria-hidden /><span>Location</span>{profile.location}</div>
         </address>
       </div>
-      <ContactClouds />
     </section>
   );
 }

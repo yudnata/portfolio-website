@@ -51,6 +51,7 @@ export default function PaperButterflies() {
     const narrow = matchMedia('(max-width: 900px)');
     let lastScroll = 0;
     let frame = 0;
+    let entryTimer = 0;
     let previousTime = 0;
     let elapsed = 0;
     let progress = 0;
@@ -87,7 +88,9 @@ export default function PaperButterflies() {
 
     function move() {
       // Count distance in both directions to keep flying upward on reversal.
-      target += Math.min(.28, Math.abs(window.scrollY - lastScroll) / distance);
+      const delta = Math.abs(window.scrollY - lastScroll) / distance;
+      // Limit the distance still to fly, so a fling can't queue several laps.
+      target = Math.min(target + delta, progress + .32);
       lastScroll = window.scrollY;
       if (!frame) {
         previousTime = performance.now();
@@ -105,6 +108,7 @@ export default function PaperButterflies() {
     }
 
     function stop() {
+      window.clearTimeout(entryTimer);
       window.removeEventListener('scroll', move);
       cancelAnimationFrame(frame);
       frame = 0;
@@ -112,9 +116,7 @@ export default function PaperButterflies() {
       layer.removeAttribute('data-visible');
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      stop();
-      if (!entry.isIntersecting || reduced.matches) return;
+    function start() {
       layout();
       lastScroll = window.scrollY;
       progress = 0;
@@ -122,6 +124,14 @@ export default function PaperButterflies() {
       layer.setAttribute('data-visible', '');
       window.addEventListener('scroll', move, { passive: true });
       move();
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      stop();
+      // Don't flash the fixed layer while passing through the section.
+      if (entries[entries.length - 1].isIntersecting && !reduced.matches) {
+        entryTimer = window.setTimeout(start, 140);
+      }
     }, { rootMargin: '-96px 0px -80px' });
 
     function updateMotion() {

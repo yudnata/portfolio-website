@@ -13,12 +13,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-entered] {
-    animation: rise-in .62s cubic-bezier(.21, .82, .28, 1) var(--delay, 0ms) backwards;
+    animation: rise-in .48s cubic-bezier(.21, .82, .28, 1) var(--delay, 0ms) backwards;
   }
 
   :is(.project-card, .polaroid, .postcard, .tool-group, .languages)[data-entered] {
     animation-name: paper-in;
-    animation-duration: .72s;
+    animation-duration: .56s;
     --tilt: -2.5deg;
   }
   :is(.project-card, .tool-group)[data-entered]:nth-child(even) { --tilt: 2.5deg; }
@@ -66,12 +66,12 @@
 @keyframes mark { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 @keyframes rise-in {
-  from { opacity: 0; transform: translate3d(0, 48px, 0) scale(.97); }
+  from { opacity: .32; transform: translate3d(0, 28px, 0) scale(.98); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes paper-in {
-  0% { opacity: 0; transform: translate3d(0, 44px, 0) rotate(var(--tilt)) scale(.91); }
+  0% { opacity: .32; transform: translate3d(0, 28px, 0) rotate(var(--tilt)) scale(.96); }
   70% { opacity: 1; transform: translate3d(0, -5px, 0) rotate(var(--rest, 0deg)) scale(1.008); }
   100% { transform: translate3d(0, 0, 0) rotate(var(--rest, 0deg)) scale(1); }
 }
