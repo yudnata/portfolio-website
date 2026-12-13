@@ -60,7 +60,7 @@ export default function Flight() {
       reveal.style.strokeDasharray = String(length);
     }
 
-    return followScroll(svg, measure, draw, layout);
+    return followScroll(svg, measure, draw, { layout });
   }, []);
 
   return (

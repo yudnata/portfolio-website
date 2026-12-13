@@ -24,17 +24,21 @@ export default function ScrollClouds() {
     const contact = area.parentElement!.querySelector<HTMLElement>('#contact')!;
 
     function measure() {
-      const start = window.innerHeight - layer.offsetHeight;
+      const depth = Math.max(1, layer.offsetHeight);
+      const start = window.innerHeight - depth;
       const top = area.getBoundingClientRect().top;
+      // Let the clouds rise into view with Education, even on a very fast swipe.
+      if (top >= start) return (window.innerHeight - top) / depth;
       const card = contact.getBoundingClientRect();
-      // Begin as Education reaches the clouds, and clear the postcard before its anchor.
+      // Sink vertically through Education and clear the postcard before its anchor.
       const finish = window.innerHeight - Math.min(card.height * .72, window.innerHeight * .6);
-      return (start - top) / Math.max(1, card.top - top + start - finish);
+      const progress = (start - top) / Math.max(1, card.top - top + start - finish);
+      return 1 - progress * (.28 + .72 * progress);
     }
 
-    return followScroll(area, measure, progress => {
-      layer.style.setProperty('--sink', String(progress * (.28 + .72 * progress)));
-    });
+    return followScroll(area, measure, visible => {
+      layer.style.setProperty('--sink', String(1 - visible));
+    }, { revealMs: 480 });
   }, []);
 
   return (

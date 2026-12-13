@@ -3,7 +3,7 @@ export function followScroll(
   element: Element,
   measure: () => number,
   paint: (progress: number) => void,
-  layout?: () => void,
+  { layout, revealMs = 0 }: { layout?: () => void; revealMs?: number } = {},
 ) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
@@ -15,13 +15,16 @@ export function followScroll(
     frame = 0;
     const target = Math.max(0, Math.min(1, measure()));
     const gap = target - progress;
-    const elapsed = Math.max(1, time - lastTime);
+    const elapsed = Math.min(32, Math.max(1, time - lastTime));
     lastTime = time;
-    // Large jumps (navigation, restored scroll position) should settle immediately.
-    if (Math.abs(gap) < .001 || Math.abs(gap) > .4 || elapsed > 150) {
+    if (Math.abs(gap) < .001) {
       progress = target;
     } else {
-      progress += gap * (1 - Math.exp(-elapsed / 60));
+      // Limit the reveal speed even on frames that follow a long scroll jump.
+      const step = gap * (1 - Math.exp(-elapsed / 60));
+      // Allow a quicker retreat so the next section is easy to read.
+      const limit = revealMs ? elapsed / revealMs : 1;
+      progress += Math.max(-2 * limit, Math.min(step, limit));
       frame = requestAnimationFrame(update);
     }
     paint(progress);
@@ -35,10 +38,20 @@ export function followScroll(
     cancelAnimationFrame(frame);
     frame = 0;
     window.removeEventListener('scroll', schedule);
-    if (!nearby) return;
+    if (!nearby) {
+      if (revealMs) {
+        progress = 0;
+        paint(0);
+      }
+      return;
+    }
     layout?.();
-    progress = reduced.matches ? 0 : Math.max(0, Math.min(1, measure()));
-    paint(progress);
+    if (revealMs && !reduced.matches) {
+      schedule();
+    } else {
+      progress = reduced.matches ? 0 : Math.max(0, Math.min(1, measure()));
+      paint(progress);
+    }
     if (!reduced.matches) window.addEventListener('scroll', schedule, { passive: true });
   }
 
