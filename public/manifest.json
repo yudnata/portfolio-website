@@ -4,18 +4,18 @@
   "description": "Portfolio of Gede Yudhi Adinata Putra Kurniawan - Full-Stack & Mobile Developer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/favicon/pixel-head-192.png",
+      "src": "/favicon/star-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon/pixel-head-512.png",
+      "src": "/favicon/star-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

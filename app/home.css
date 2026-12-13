@@ -1,0 +1,96 @@
+.intro {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  align-items: center;
+  padding-block: clamp(68px, 6.4vw, 94px) 20px;
+}
+.intro h1 { font-size: min(5.47vw, 4.65rem); font-weight: 740; letter-spacing: -.045em; }
+.hello {
+  display: flex;
+  align-items: center;
+  gap: .36em;
+  margin: 0 0 .12em .05em;
+  font-size: .53em;
+  font-weight: 620;
+  letter-spacing: -.045em;
+}
+.wave { width: 1.16em; transform-origin: 80% 90%; animation: wave 1.4s .4s ease-in-out; }
+.hello:hover .wave { animation: wave 1.2s ease-in-out infinite; }
+@keyframes wave {
+  10%, 40%, 70% { transform: rotate(-14deg); }
+  25%, 55%, 85% { transform: rotate(10deg); }
+}
+.name { display: inline-block; position: relative; white-space: nowrap; }
+.name .stroke-mask { position: absolute; }
+.name-ink { display: inline-block; }
+.name .highlight svg { bottom: .09em; height: .32em; }
+@media (prefers-reduced-motion: no-preference) {
+  .name-ink { animation: write-name 1.36s; }
+  #signature-ink path {
+    stroke-dasharray: 1;
+    animation: draw-letter .115s ease-in-out backwards;
+  }
+  .name .highlight svg { animation: mark .42s 1.09s ease-out backwards; }
+  .name .rays { animation: accent .36s 1.4s backwards; }
+}
+/* Drop the mask after writing so the final text always uses the whole glyph. */
+@keyframes write-name { from, to { mask-image: url(#signature-ink); } }
+@keyframes draw-letter { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes accent {
+  from { transform: scale(0) rotate(-20deg); }
+  65% { transform: scale(1.2) rotate(4deg); }
+  to { transform: scale(1); }
+}
+.role {
+  font: 680 min(2.17vw, 1.85rem)/1.35 var(--pen);
+  color: var(--blue);
+  letter-spacing: -.04em;
+  margin-top: .55em;
+}
+.intro-text {
+  max-width: min(93%, 495px);
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.44vw, 1.215rem);
+  line-height: 1.65;
+  color: var(--body);
+}
+.intro .actions { margin-block: 30px 25px; }
+.hero-art { position: relative; margin-right: -3%; }
+.hero-art img { width: 100%; height: auto; }
+.hero-art figcaption {
+  position: absolute;
+  top: -6%;
+  right: 5%;
+  font: 650 min(2.35vw, 2.05rem)/1 var(--note);
+  transform: rotate(8deg);
+}
+.hero-art figcaption svg { position: absolute; right: 36%; width: 83%; max-width: none; top: 115%; transform: rotate(-18deg); }
+.hero-art .bolt, .hero-art .code { position: absolute; }
+.hero-art .bolt { width: 8%; left: 10%; top: 17%; transform: rotate(-9deg); }
+.hero-art .code { width: 13%; right: 7%; top: 38%; color: var(--blue); transform: rotate(11deg); }
+@media (max-width: 960px) {
+  .intro .actions { gap: 12px; }
+}
+@media (max-width: 760px) {
+  .intro {
+    grid-template-columns: 100%;
+    text-align: center;
+    padding: 40px 0 12px;
+    gap: 34px;
+  }
+  .intro h1 { font-size: min(10.25vw, 4rem); }
+  .hello { justify-content: center; margin: 0 0 6px; font-size: max(.53em, 1.55rem); }
+  .role { font-size: min(5vw, 1.55rem); }
+  .intro-text { max-width: 445px; font-size: 1.04rem; margin: 14px auto 0; }
+  .intro .actions { margin-block: 22px 17px; justify-content: center; }
+  .intro .socials { justify-content: center; margin: 0; gap: 8px; }
+  .intro .socials svg { width: 23px; }
+  .hero-art { margin: 0 auto; width: min(100%, 415px); }
+  .hero-art figcaption { font-size: min(5.6vw, 1.55rem); right: 2%; }
+}
+@media (max-width: 430px) {
+  .intro .button { font-size: clamp(.78rem, 3.75vw, .96rem); padding-inline: 3vw; gap: 5px; }
+}
+@media (max-width: 370px) {
+  .intro .button { padding-inline: 2vw; }
+}

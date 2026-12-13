@@ -20,7 +20,7 @@ export const defaultMetadata: Metadata = {
     'React Developer Indonesia',
     'Node.js Developer',
     'Frontend Developer',
-    'Pixel Art Portfolio',
+    'Doodle Art Portfolio',
   ],
   authors: [
     { name: profile.name, url: BASE_URL },
@@ -49,7 +49,7 @@ export const defaultMetadata: Metadata = {
     gender: 'male',
     images: [
       {
-        url: '/images/home.webp',
+        url: '/images/portfolio.png',
         ...SOCIAL_IMAGE_SIZE,
         alt: 'Gede Yudhi Adinata Putra Kurniawan Portfolio',
       },
@@ -59,7 +59,7 @@ export const defaultMetadata: Metadata = {
     card: 'summary_large_image',
     title: 'Gede Yudhi Adinata Putra Kurniawan | Web Developer',
     description: 'Full-Stack & Mobile Developer Portfolio of Yudhi Adinata based in Bali.',
-    images: ['/images/home.webp'],
+    images: ['/images/portfolio.png'],
     creator: '@yudnata',
   },
   robots: {
@@ -74,13 +74,7 @@ export const defaultMetadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
-      { url: '/favicon/pixel-head-16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon/pixel-head-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon/pixel-head-48.png', sizes: '48x48', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
+    icon: [{ url: '/favicon/star.svg', type: 'image/svg+xml' }],
     apple: { url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
   },
   manifest: '/manifest.json',
@@ -91,10 +85,7 @@ export const defaultMetadata: Metadata = {
 };
 
 export const defaultViewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#5c6bc0' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1a2e' },
-  ],
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -150,5 +141,5 @@ export const navigationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SiteNavigationElement',
   name: navItems.map((item) => item.label),
-  url: navItems.map((item) => new URL(item.href, BASE_URL).href),
+  url: navItems.map((item) => new URL('#' + item.id, BASE_URL).href),
 };

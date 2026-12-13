@@ -1,23 +1,4 @@
-import type { Project, Education, ContactLink, DialogSegment } from '@/types';
-
-export const introDialogs: DialogSegment[] = [
-  {
-    speaker: 'Yudhi',
-    text: 'Hello, adventurer! Welcome to my Personal Portfolio Website',
-  },
-  {
-    speaker: 'Yudhi',
-    text: "I'm Yudhi Adinata, a Full-Stack and Mobile Developer based in Bali, Indonesia.",
-  },
-  {
-    speaker: 'Yudhi',
-    text: 'I build web and Flutter apps, scalable APIs, and production deployments. I also study Information Technology at Udayana University.',
-  },
-  {
-    speaker: 'Yudhi',
-    text: 'Explore my work at Viskal, PLEY, and Jinom, my projects, and my research on RAG-based campus assistants.',
-  },
-];
+import type { Project, Education } from '@/types';
 
 export const projects: Project[] = [
   {
@@ -26,7 +7,6 @@ export const projects: Project[] = [
     subtitle: 'Local Canvas, Notes & Checklists',
     description:
       'Made with Rust and egui, Notvas is a Windows desktop app for sketching ideas, writing notes, and managing checklists. Connect shapes on a canvas, organize notes on colored boards, and keep documents in a local workspace with autosave and backups.',
-    icon: '',
     image: '/assets/projects/notvas.webp',
     technologies: ['Rust', 'egui'],
     category: 'Personal',
@@ -39,7 +19,6 @@ export const projects: Project[] = [
     subtitle: 'Private Photo & Video Library',
     description:
       'A private media library for organizing photos and videos into folders, browsing memories by date, and saving favorites. The Vue frontend uploads files directly to Cloudflare R2 through presigned URLs, with an Express API and PostgreSQL for authentication and metadata.',
-    icon: '',
     image: '/assets/projects/yudrive.webp',
     imageNote: 'The album cover photos in this preview are AI-generated demo images.',
     technologies: ['Vue.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Cloudflare R2'],
@@ -54,7 +33,6 @@ export const projects: Project[] = [
     subtitle: 'Academic Document Chat & Voice Assistant',
     description:
       'A Flutter assistant for asking questions about uploaded campus documents, viewing source references, and interacting by voice. A FastAPI backend handles document ingestion and retrieval with PostgreSQL and pgvector.',
-    icon: '',
     image: '/assets/projects/smart-campus-assistant.webp',
     technologies: ['Flutter', 'Python', 'FastAPI', 'PostgreSQL'],
     category: 'Personal',
@@ -67,7 +45,6 @@ export const projects: Project[] = [
     subtitle: 'Bali Cultural Heritage Map',
     description:
       'A cultural heritage platform with an interactive map and articles about places across Bali. Contributors can propose locations and submit documentation for administrators to review before publication. Built with Vue, Go, PostgreSQL, and PostGIS.',
-    icon: '',
     image: '/assets/projects/gis-budaya-bali.webp',
     technologies: ['Vue.js', 'Go', 'PostgreSQL', 'Tailwind CSS'],
     category: 'Web App',
@@ -80,7 +57,6 @@ export const projects: Project[] = [
     subtitle: 'Personal Browser Start Page',
     description:
       'A browser start page with a live clock, web search, and shortcut bookmarks over a cinematic background. Built with HTML, CSS, and JavaScript, with GSAP for interface animations.',
-    icon: '',
     image: '/assets/projects/custom-homepage.webp',
     technologies: ['HTML', 'CSS', 'JavaScript', 'GSAP'],
     category: 'Personal',
@@ -93,7 +69,6 @@ export const projects: Project[] = [
     subtitle: 'Accommodation Booking Marketplace',
     description:
       'An accommodation marketplace for finding stays, making reservations, and managing properties as a host. Includes guest and host dashboards, payments, real-time messaging, and an AI travel assistant, backed by a Vue frontend and an Express API.',
-    icon: '',
     image: '/assets/projects/travelhub.webp',
     technologies: ['Vue.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL', 'Docker'],
     category: 'Web App',
@@ -106,7 +81,6 @@ export const projects: Project[] = [
     subtitle: 'Predictive Lead Scoring Portal',
     description:
       'A full-stack CRM microservices solution that predicts customer conversion probability using machine learning. Features Role-Based Access Control (RBAC) for Admin and Sales workflows, real-time analytics dashboard, and lead management.',
-    icon: '',
     image: '/assets/projects/LeadGo.jpg',
     technologies: ['React', 'Node.js', 'PostgreSQL', 'Docker', 'Tailwind CSS', 'CRUD'],
     category: 'Enterprise',
@@ -119,7 +93,6 @@ export const projects: Project[] = [
     subtitle: 'Midtrans Simulation Store',
     description:
       'A production-grade digital asset simulation platform with Midtrans payment integration, GSAP motion graphics, and a robust Node.js backend. Features hardened security and industrial UI.',
-    icon: '',
     image: '/assets/projects/midtrans-sims.png',
     technologies: [
       'Next.js',
@@ -140,7 +113,6 @@ export const projects: Project[] = [
     subtitle: 'Recipe App',
     description:
       'A native Android application built with Kotlin following Clean MVVM Architecture. Features beautiful Material Design UI with ViewPager2 for onboarding, Lottie animations, and offline-first data persistence.',
-    icon: '',
     image: '/assets/projects/LetMeCook.png',
     technologies: ['Kotlin', 'Android', 'MVVM', 'Firebase', 'Cloudinary'],
     category: 'Personal',
@@ -153,7 +125,6 @@ export const projects: Project[] = [
     subtitle: 'E-Commerce Platform',
     description:
       'Complete fullstack e-commerce solution with a powerful Admin Dashboard (CMS) for real-time inventory tracking, order processing, and customer inquiry management. Built with PHP and MySQL.',
-    icon: '',
     image: '/assets/projects/CoreTI.png',
     technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'CRUD'],
     category: 'Web App',
@@ -166,7 +137,6 @@ export const projects: Project[] = [
     subtitle: 'Real-time Chat Application',
     description:
       'A modern, responsive messaging platform utilizing WebSocket for instant communication. Features include real-time private and group chats, friend request system, and a seamless adaptive layout for both desktop and mobile devices.',
-    icon: '',
     image: '/assets/projects/cogika.png',
     technologies: ['React', 'TypeScript', 'Node.js', 'Socket.IO', 'PostgreSQL', 'Tailwind CSS'],
     category: 'Web App',
@@ -179,7 +149,6 @@ export const projects: Project[] = [
     subtitle: 'Interactive 3D Earth Visualization',
     description:
       'An immersive technology course project featuring interactive 3D visualization of planet Earth. Built with React, Three.js, and React Three Fiber for smooth WebGL rendering and intuitive user interactions.',
-    icon: '',
     image: '/assets/projects/Earth3d.png',
     technologies: ['React', 'Three.js', 'React Three Fiber', 'WebGL', '3D', 'JavaScript'],
     category: 'Personal',
@@ -192,7 +161,6 @@ export const projects: Project[] = [
     subtitle: 'Mathematical Text Search System',
     description:
       'A text search application utilizing advanced algorithms like Fuzzy IR, GVSM, and Latent Semantic Indexing (LSI) with detailed mathematical computations and GUI interface.',
-    icon: '',
     image: '/assets/projects/ir-advance.png',
     technologies: ['Python', 'NumPy', 'Sastrawi', 'Tkinter'],
     category: 'Personal',
@@ -245,37 +213,8 @@ export const educationList: Education[] = [
   },
 ];
 
-export const contactLinks: ContactLink[] = [
-  {
-    id: 'email',
-    platform: 'Email',
-    value: 'yudhinata04@gmail.com',
-    url: 'mailto:yudhinata04@gmail.com',
-    icon: '',
-    color: '',
-  },
-  {
-    id: 'github',
-    platform: 'GitHub',
-    value: 'github.com/yudnata',
-    url: 'https://github.com/yudnata',
-    icon: '',
-    color: '',
-  },
-  {
-    id: 'linkedin',
-    platform: 'LinkedIn',
-    value: 'linkedin.com/in/yudnata',
-    url: 'https://linkedin.com/in/yudnata',
-    icon: '',
-    color: '',
-  },
-  {
-    id: 'website',
-    platform: 'Website',
-    value: 'yudnata.tech',
-    url: 'https://yudnata.tech',
-    icon: '',
-    color: '',
-  },
-];
+export const socialLinks = [
+  { platform: 'GitHub', username: '@yudnata', url: 'https://github.com/yudnata' },
+  { platform: 'LinkedIn', username: 'yudnata', url: 'https://linkedin.com/in/yudnata' },
+  { platform: 'Instagram', username: '@yudnata', url: 'https://instagram.com/yudnata' },
+] as const;

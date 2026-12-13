@@ -1,0 +1,37 @@
+.flight {
+  height: clamp(112px, 13vw, 174px);
+  position: relative;
+  pointer-events: none;
+  overflow-x: clip;
+}
+.flight-board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flight .glint, .flight .cloud { position: absolute; }
+.flight .glint { width: clamp(17px, 2vw, 26px); top: 13%; left: 19%; transform: rotate(11deg); }
+.flight .cloud { width: clamp(50px, 8vw, 86px); right: 18%; bottom: 11%; transform: rotate(-4deg); }
+.sketch-break {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: clamp(23px, 3.4vw, 50px) auto;
+  width: min(60%, 550px);
+}
+.sketch-break svg { width: 22px; }
+.sketch-break::before, .sketch-break::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #697a9e 0 4px, transparent 4px 12px);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch-break svg, .flight .glint {
+      animation: twinkle linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes twinkle {
+  0%, 100% { scale: .6; rotate: -28deg; }
+  50% { scale: 1.25; rotate: 24deg; }
+}

@@ -1,0 +1,83 @@
+/* Keep all content visible by default, including without JS or motion support. */
+.written { display: inline-block; position: relative; }
+.writing-line { display: block; }
+.writing-pencil {
+  position: absolute;
+  width: .82em;
+  left: 0;
+  bottom: .2em;
+  opacity: 0;
+  transform-origin: 6% 95%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-entered] {
+    animation: rise-in .62s cubic-bezier(.21, .82, .28, 1) var(--delay, 0ms) backwards;
+  }
+
+  :is(.project-card, .polaroid, .postcard, .tool-group, .languages)[data-entered] {
+    animation-name: paper-in;
+    animation-duration: .72s;
+    --tilt: -2.5deg;
+  }
+  :is(.project-card, .tool-group)[data-entered]:nth-child(even) { --tilt: 2.5deg; }
+  .polaroid[data-entered] { --tilt: -9deg; --rest: -4deg; }
+
+  .entry[data-entered]::before {
+    animation: dot-in .46s .14s backwards;
+  }
+
+  [data-entered] .written {
+    --write: .72s ease-in-out calc(var(--delay, 0ms) + 90ms) backwards;
+  }
+  @supports (animation-timing-function: linear(0, 1)) {
+    [data-entered] .written {
+      --write: .72s linear(0, .13 12%, .18 21%, .38 34%, .42 42%, .57 51%, .62 60%, .81 76%, .85 84%, 1)
+        calc(var(--delay, 0ms) + 90ms) backwards;
+    }
+  }
+  [data-entered] .writing-line { animation: write-line var(--write); }
+  [data-entered] .writing-pencil {
+    animation: pen-travel var(--write), scribble .12s calc(var(--delay, 0ms) + 90ms) 6;
+  }
+  [data-entered] .highlight svg {
+    animation: mark .32s calc(var(--delay, 0ms) + 690ms) ease-out backwards;
+  }
+  .tool-group[data-entered] h3::after {
+    animation: mark .42s calc(var(--delay, 0ms) + 210ms) ease-out backwards;
+  }
+}
+
+@keyframes write-line {
+  from { clip-path: inset(-.2em 100% -.2em -5%); }
+  to { clip-path: inset(-.2em -4% -.2em -5%); }
+}
+@keyframes pen-travel {
+  from { left: 0; opacity: 0; }
+  6%, 90% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+@keyframes scribble {
+  0%, 100% { transform: translate(-8%, -7%) rotate(-8deg); }
+  42% { transform: translate(-8%, -44%) rotate(5deg); }
+  72% { transform: translate(-8%, -3%) rotate(-12deg); }
+}
+@keyframes mark { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 48px, 0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes paper-in {
+  0% { opacity: 0; transform: translate3d(0, 44px, 0) rotate(var(--tilt)) scale(.91); }
+  70% { opacity: 1; transform: translate3d(0, -5px, 0) rotate(var(--rest, 0deg)) scale(1.008); }
+  100% { transform: translate3d(0, 0, 0) rotate(var(--rest, 0deg)) scale(1); }
+}
+
+@keyframes dot-in {
+  from { transform: rotate(-16deg) scale(0); }
+  70% { transform: rotate(-16deg) scale(1.25); }
+  to { transform: rotate(-16deg) scale(1); }
+}
