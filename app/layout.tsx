@@ -4,7 +4,7 @@ import '@fontsource-variable/caveat/index.css';
 import '../styles/globals.css';
 import { defaultMetadata, defaultViewport, personJsonLd, websiteJsonLd, navigationJsonLd } from '@/components/seo/Seo';
 import Header from '@/components/layout/Header';
-import { ArrowUp } from 'lucide-react';
+import Footer from '@/components/layout/Footer';
 
 export const metadata = defaultMetadata;
 export const viewport = defaultViewport;
@@ -22,10 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
         {children}
-        <footer className="site-footer container">
-          <span>Yudnata</span>
-          <a href="#home">Back to top <ArrowUp size={19} aria-hidden /></a>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

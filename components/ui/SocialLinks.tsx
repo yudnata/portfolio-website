@@ -18,7 +18,10 @@ const marks = {
   ),
 };
 
-export default function SocialLinks({ detailed = false }: { detailed?: boolean }) {
+export default function SocialLinks({ detailed = false, includeEmail = !detailed }: {
+  detailed?: boolean;
+  includeEmail?: boolean;
+}) {
   return (
     <div className={detailed ? 'profiles' : 'socials'} role="group" aria-label="Social links">
       {socialLinks.map(({ platform, username, url }) => (
@@ -28,7 +31,7 @@ export default function SocialLinks({ detailed = false }: { detailed?: boolean }
           {detailed && <span>{platform}<small>{username}</small></span>}
         </a>
       ))}
-      {!detailed && (
+      {includeEmail && (
         <a href={`mailto:${profile.email}`} aria-label="Email Yudhi" title={profile.email}>
           <Mail size={28} strokeWidth={2.25} aria-hidden />
         </a>

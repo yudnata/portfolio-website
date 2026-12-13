@@ -110,7 +110,7 @@ main { flex: 1; animation: appear .38s ease-out; }
   background: var(--paper);
   border-bottom: 1px solid #ccd4e2;
 }
-.header-row, .site-footer, .signature, #site-nav, .nav-link {
+.header-row, .signature, #site-nav, .nav-link {
   display: flex;
   align-items: center;
 }
@@ -143,15 +143,6 @@ main { flex: 1; animation: appear .38s ease-out; }
 .contact-link { margin-left: clamp(8px, 2.1vw, 56px); min-height: 45px; font-size: 1rem; padding: .55rem 1.18rem; }
 .contact-link[aria-current] { background: var(--blue); color: white; }
 .menu-button { display: none; }
-.site-footer {
-  justify-content: space-between;
-  gap: 14px;
-  border-top: 2px dashed #828492;
-  padding: 26px 0 32px;
-  font: 650 1.05rem var(--pen);
-}
-.site-footer a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
-.site-footer a:hover { color: var(--blue); }
 .socials, .profiles { display: flex; align-items: center; }
 .socials { gap: 10px; margin-left: -9px; }
 .socials a {
@@ -213,8 +204,6 @@ main { flex: 1; animation: appear .38s ease-out; }
   body { font-size: 1rem; background-size: 25px 25px; }
   .container { width: calc(100% - 40px); }
   .button { padding-inline: .8rem; font-size: .95rem; }
-  .site-footer { font-size: .875rem; }
-  .site-footer a { gap: 4px; }
 }
 @media (max-width: 380px) {
 }
